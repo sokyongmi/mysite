@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#dff3ff">
+  <meta name="description" content="백두대간의 위치와 서울에서 봉화 국립백두대간수목원까지 가는 방법을 안내합니다.">
+  <title>백두대간 위치와 찾아가는 길 | 종로 탐험가</title>
+  <style>
+    :root { color-scheme:light; --sky:#dff3ff; --blue:#5da6d6; --deep:#2d6c9b; --navy:#254b68; --ink:#304f63; --muted:#6e899b; --line:#d7eaf5; --paper:#fff; }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:24px 16px 48px; background:linear-gradient(180deg,#eaf8ff,#f6fbff 55%,#edf7fd); color:var(--ink); font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif; line-height:1.7; }
+    a { color:var(--deep); }
+    .page { width:min(100%,900px); margin:0 auto; }
+    .back { display:inline-flex; gap:7px; margin:0 0 18px 4px; color:var(--deep); font-size:13px; font-weight:800; text-decoration:none; }
+    .back:hover { text-decoration:underline; }
+    .card { overflow:hidden; border:1px solid var(--line); border-radius:28px; background:var(--paper); box-shadow:0 24px 70px #3b78a217; }
+    header { padding:45px clamp(23px,6vw,58px) 40px; background:linear-gradient(130deg,#c8ebff,#eaf8ff 62%,#d9efff); }
+    .eyebrow { margin:0 0 9px; color:var(--deep); font-size:11px; font-weight:900; letter-spacing:.15em; }
+    h1 { margin:0; color:var(--navy); font-size:clamp(33px,6vw,50px); line-height:1.2; letter-spacing:-.065em; }
+    .lead { max-width:680px; margin:15px 0 0; color:#55768d; font-size:15px; }
+    .location-pill { display:inline-flex; align-items:center; gap:7px; margin-top:19px; padding:7px 12px; border:1px solid #c9e3f2; border-radius:999px; background:#ffffffa8; color:var(--navy); font-size:12px; font-weight:800; }
+    main { padding:30px clamp(20px,6vw,58px) 46px; }
+    section + section { margin-top:38px; }
+    h2 { margin:0 0 13px; color:var(--navy); font-size:23px; letter-spacing:-.045em; }
+    .section-intro { margin:-5px 0 17px; color:var(--muted); font-size:13px; }
+    .map-frame { overflow:hidden; padding:13px; border:1px solid var(--line); border-radius:20px; background:#f5faff; }
+    .map-frame img { display:block; width:100%; max-height:590px; object-fit:contain; border-radius:11px; background:#fff; }
+    figcaption { padding:11px 4px 1px; color:var(--muted); font-size:11px; }
+    figcaption a { font-weight:750; }
+    .explain { margin:15px 0 0; padding:14px 16px; border-left:3px solid #76afd5; border-radius:0 12px 12px 0; background:#f1f9fe; color:#587589; font-size:13px; }
+    .destination { display:grid; grid-template-columns:auto 1fr; gap:14px; align-items:start; padding:20px; border:1px solid #cde6f6; border-radius:18px; background:#f2f9fe; }
+    .pin { display:grid; width:43px; height:43px; place-items:center; border-radius:14px; background:#dff2ff; font-size:21px; }
+    .destination h3 { margin:0 0 5px; color:var(--navy); font-size:16px; }
+    .destination p { margin:0; color:var(--muted); font-size:12px; }
+    .route-grid { display:grid; grid-template-columns:1fr 1fr; gap:15px; }
+    .route-card { padding:21px; border:1px solid var(--line); border-radius:19px; background:#fff; }
+    .route-title { display:flex; align-items:center; gap:9px; margin:0 0 13px; color:var(--navy); font-size:18px; }
+    .route-title span { display:grid; width:35px; height:35px; place-items:center; border-radius:11px; background:#e6f5ff; font-size:18px; }
+    .route-steps { display:grid; gap:8px; margin:0; padding:0; list-style:none; }
+    .route-steps li { display:flex; gap:9px; align-items:flex-start; color:#4f6b7f; font-size:12px; }
+    .route-steps li::before { flex:0 0 auto; color:var(--blue); content:"›"; font-size:17px; font-weight:900; line-height:1.2; }
+    .route-note { margin:14px 0 0; padding:11px 12px; border-radius:11px; background:#f3f9fc; color:#71899a; font-size:11px; }
+    .bus-schedule { width:100%; margin-top:13px; border-collapse:collapse; font-size:11px; text-align:left; }
+    .bus-schedule th, .bus-schedule td { padding:8px 7px; border-bottom:1px solid #e5eef4; }
+    .bus-schedule th { color:#55768d; font-weight:800; }
+    .bus-schedule td { color:#435f73; }
+    .bus-schedule tr:last-child td { border-bottom:0; }
+    .contact-box { margin-top:15px; padding:14px 16px; border-radius:14px; background:#f6f9fc; color:#607d90; font-size:12px; }
+    .contact-box strong { color:var(--navy); }
+    .caution { padding:19px 20px; border:1px solid #e4ebd7; border-radius:17px; background:#f8fbf3; color:#64785d; font-size:12px; }
+    .caution strong { color:#41653c; }
+    .sources { display:flex; flex-wrap:wrap; gap:9px 18px; margin-top:14px; font-size:11px; }
+    .sources a { font-weight:750; }
+    footer { padding:18px; background:#f3f9fd; color:#7e99aa; text-align:center; font-size:11px; }
+    @media(max-width:700px) {
+      body { padding:15px 11px 30px; }
+      .card { border-radius:23px; }
+      header { padding:35px 22px 30px; }
+      main { padding:24px 17px 34px; }
+      .route-grid { grid-template-columns:1fr; }
+      section + section { margin-top:30px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <a class="back" href="profile.html"><span aria-hidden="true">←</span> 프로필로 돌아가기</a>
+    <article class="card">
+      <header>
+        <p class="eyebrow">HIKING NOTES · KOREA</p>
+        <h1>한반도의 등줄기,<br>백두대간</h1>
+        <p class="lead">백두대간은 한 곳의 산이나 단일 등산로가 아니라, 백두산에서 남쪽 지리산까지 한반도의 중심을 잇는 산줄기입니다. 아래 교통 안내는 남쪽 구간을 둘러보기 위한 봉화의 대표 방문 지점 기준입니다.</p>
+        <span class="location-pill">📍 경북 봉화 · 국립백두대간수목원</span>
+      </header>
+
+      <main>
+        <section aria-labelledby="map-title">
+          <h2 id="map-title">백두대간은 어디에 있을까요?</h2>
+          <p class="section-intro">산림청의 백두대간 개념도에서 한반도를 남북으로 잇는 산줄기의 위치를 확인해 보세요.</p>
+          <figure class="map-frame">
+            <img src="https://www.forest.go.kr/kfsweb/cmm/fms/getImage.do?atchFileId=FILE_000000020129104&amp;fileSn=1&amp;thumbYn=" alt="산림청 백두대간 개념도. 백두산에서 금강산, 설악산, 태백산 등을 지나 지리산으로 이어지는 한반도의 산줄기를 보여줍니다." loading="lazy">
+            <figcaption>이미지 출처: <a href="https://www.forest.go.kr/kfsweb/kfi/kfs/cms/cmsView.do?cmsId=FC_001068&amp;mn=AR03_05_01_01" target="_blank" rel="noopener">산림청 백두대간 개념도</a></figcaption>
+          </figure>
+          <p class="explain">남한 구간은 강원도와 경상북도, 충청북도, 전라북도, 전라남도와 경상남도 산악 지역을 지나 지리산으로 이어집니다. 실제 산행은 구간별 탐방로와 출입 가능 여부를 확인해 계획해야 합니다.</p>
+        </section>
+
+        <section aria-labelledby="destination-title">
+          <h2 id="destination-title">이번 안내의 대표 방문 지점</h2>
+          <div class="destination">
+            <span class="pin" aria-hidden="true">🌲</span>
+            <div>
+              <h3>국립백두대간수목원 방문자센터</h3>
+              <p>경상북도 봉화군 춘양면 춘양로 1501</p>
+              <p>백두대간 산림생물과 숲을 만날 수 있는 방문 거점입니다. 개별 산행을 계획한다면 선택한 탐방로의 입구와 통제 상황을 별도로 확인하세요.</p>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="route-title">
+          <h2 id="route-title">서울에서 가는 방법</h2>
+          <p class="section-intro">도착 지점은 국립백두대간수목원 방문자센터 기준입니다.</p>
+          <div class="route-grid">
+            <article class="route-card">
+              <h3 class="route-title"><span aria-hidden="true">🚗</span> 자가용</h3>
+              <ol class="route-steps">
+                <li>서울에서 중앙고속도로 방면으로 이동해 풍기IC로 나옵니다.</li>
+                <li>봉화 파인토피아로를 지나 춘양 방면으로 이동합니다.</li>
+                <li>춘양로를 따라 국립백두대간수목원 방문자센터에 도착합니다.</li>
+              </ol>
+              <p class="route-note">수목원 안내의 서울 출발 예상 시간은 약 3시간입니다. 교통량에 따라 달라질 수 있으며, 급경사·급커브가 많은 물야 방면보다 춘양 방면을 권장합니다.</p>
+            </article>
+
+            <article class="route-card">
+              <h3 class="route-title"><span aria-hidden="true">🚌</span> 대중교통</h3>
+              <ol class="route-steps">
+                <li>동서울종합터미널에서 춘양행 시외버스를 탑니다.</li>
+                <li>춘양공용버스정류장에서 수목원행 농어촌버스 51번 또는 53번으로 환승합니다.</li>
+                <li>버스 시간이 맞지 않으면 춘양버스터미널에서 택시를 이용할 수 있습니다.</li>
+              </ol>
+              <table class="bus-schedule">
+                <thead><tr><th>동서울 출발</th><th>춘양 도착</th></tr></thead>
+                <tbody>
+                  <tr><td>07:10</td><td>10:20</td></tr>
+                  <tr><td>11:50</td><td>15:00</td></tr>
+                  <tr><td>16:10</td><td>19:20</td></tr>
+                </tbody>
+              </table>
+              <p class="route-note">봉화군 공개 시간표 기준(2026년 8월 3일 시행). 춘양에서 수목원까지 가는 농어촌버스는 운행 횟수가 제한적이므로 출발 전 최신 시간표를 확인하세요.</p>
+              <div class="contact-box"><strong>택시 참고</strong> · 춘양터미널에서 약 20분·13km, 약 2만 원 안내 기준<br>춘양택시: 054-672-3277</div>
+            </article>
+          </div>
+          <div class="sources" aria-label="공식 안내 링크">
+            <a href="https://koagi.or.kr/bdna/insttIntrd/dir.jsp" target="_blank" rel="noopener">국립백두대간수목원 오시는 길 ↗</a>
+            <a href="https://www.bonghwa.go.kr/tour/contents.do?mid=0403030200" target="_blank" rel="noopener">봉화군 대중교통 시간표 ↗</a>
+          </div>
+        </section>
+
+        <section class="caution" aria-label="산행 전 확인">
+          <strong>산행 전 확인해 주세요.</strong> 백두대간은 구간이 길고 계절·날씨에 따라 탐방로 통제와 도로 상황이 바뀝니다. 수목원 방문과 산행은 서로 다른 일정이 될 수 있으니, 산행 구간을 정한 뒤 해당 관리기관의 탐방로 공지와 버스 시간표를 다시 확인하세요.
+        </section>
+      </main>
+      <footer>종로 탐험가의 등산 기록 · 안전하고 즐거운 산행을 응원합니다.</footer>
+    </article>
+  </div>
+</body>
+</html>
