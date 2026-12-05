@@ -34,6 +34,8 @@
     .hero::before, .hero::after { position: absolute; width: 180px; height: 180px; border-radius: 50%; background: #ffffff60; content: ""; }
     .hero::before { top: -110px; left: -42px; }
     .hero::after { right: -60px; bottom: -128px; width: 250px; height: 250px; }
+    .home-link { position:absolute; top:20px; left:24px; z-index:2; display:inline-flex; align-items:center; gap:7px; padding:8px 12px; border:1px solid #ffffffba; border-radius:999px; background:#ffffffa8; color:var(--blue-deep); font-size:11px; font-weight:800; text-decoration:none; }
+    .home-link:hover { background:#fff; }
     .eyebrow { position: relative; z-index: 1; margin: 0 0 10px; color: var(--blue-deep); font-size: 12px; font-weight: 800; letter-spacing: .16em; }
     .identity-row { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; gap: 13px; }
     h1 { margin: 0; color: var(--navy); font-size: clamp(26px, 6.5vw, 48px); letter-spacing: -.07em; }
@@ -63,6 +65,7 @@
       body { padding: 16px 12px 28px; }
       .profile-card { border-radius: 24px; }
       .hero { padding: 42px 20px 38px; }
+      .home-link { top:12px; left:14px; padding:7px 10px; }
       .identity-row { gap: 10px; }
       .portrait { width: 84px; }
       h1 { font-size: clamp(25px, 7vw, 40px); }
@@ -83,6 +86,7 @@
   <div class="page">
     <div class="profile-card">
       <header class="hero">
+        <a class="home-link" href="index.html"><span aria-hidden="true">←</span> 마이사이트로 돌아가기</a>
         <p class="eyebrow">A LITTLE ABOUT ME</p>
         <div class="identity-row">
           <h1>종로 탐험가</h1>
